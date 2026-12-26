@@ -17,10 +17,12 @@ jobs:
           distribution: temurin
           java-version: "25"
           cache: maven
+      - name: Show Maven Version
+        run: mvn -version
       - name: Run Maven Tests
-        run: chmod +x mvnw && ./mvnw test -B
+        run: mvn test -B
       - name: Build Backend Jar
-        run: ./mvnw package -DskipTests -B
+        run: mvn package -DskipTests -B
 
   frontend:
     name: Frontend Lint, Unit Tests & Production Build
