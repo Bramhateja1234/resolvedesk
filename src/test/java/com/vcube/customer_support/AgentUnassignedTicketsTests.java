@@ -125,6 +125,11 @@ class AgentUnassignedTicketsTests {
     @Test
     @Transactional
     void listsOnlyClaimableUnassignedTicketsSupportsSearchFiltersPrioritySortPaginationAndRbac() throws Exception {
+        // Isolate from unassigned tickets left committed by earlier non-transactional test classes.
+        notificationRepository.deleteAll();
+        assignmentRepository.deleteAll();
+        ticketRepository.deleteAll();
+
         Ticket tLow = saveTicket(null, catBilling, "Minor receipt typo", "Comma missing on PDF", "LOW", "OPEN");
         Ticket tHigh = saveTicket(null, catTech, "API latency spike", "Timeouts under load", "HIGH", "OPEN");
         Ticket tUrgent = saveTicket(null, catTech, "SSO outage nationwide", "All logins blocked", "URGENT", "IN_PROGRESS");
